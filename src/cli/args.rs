@@ -14,7 +14,7 @@ impl Args {
     pub fn parse(mut args: Pareg) -> Result<Self> {
         let mut action = None;
 
-        while let Some(arg) = args.next() {
+        while let Some(arg) = args.next_str() {
             match arg {
                 "-h" | "-?" | "--help" => action = Some(Action::Help),
                 "-c" | "--copy" => action = Some(Action::Copy),
