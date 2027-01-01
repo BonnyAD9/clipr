@@ -36,5 +36,5 @@ Version {v}
    but whoever respects a command is rewarded. {'_}”
                                 {'w bold}✝ Proverbs 15:15{'_}
 "
-    )
+    );
 }
