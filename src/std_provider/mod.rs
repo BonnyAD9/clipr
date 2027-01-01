@@ -1,7 +1,11 @@
-use std::io::{stderr, stdin, IsTerminal, StdinLock};
+use std::{
+    io::{stderr, stdin, IsTerminal, StdinLock},
+    time::Duration,
+};
 
 use termal::raw::{
-    is_raw_mode_enabled, wait_for_stdin, IoProvider, ValueOrMut, WaitForIn,
+    self, is_raw_mode_enabled, wait_for_stdin, IoProvider, SysEvent,
+    ValueOrMut, WaitForEvent, WaitForIn,
 };
 
 mod std_lock;
@@ -20,16 +24,22 @@ impl WaitForIn for StdProvider {
     }
 }
 
+impl WaitForEvent for StdProvider {
+    fn wait_for_event(&self, timeout: Duration) -> termal::Result<SysEvent> {
+        raw::wait_for_event(timeout)
+    }
+}
+
 impl IoProvider for StdProvider {
     type Out = StdLock<'static>;
 
     type In = StdinLock<'static>;
 
-    fn get_out(&mut self) -> termal::raw::ValueOrMut<'_, Self::Out> {
+    fn get_out(&mut self) -> ValueOrMut<'_, Self::Out> {
         ValueOrMut::Value(StdLock::terminal_or_out())
     }
 
-    fn get_in(&mut self) -> termal::raw::ValueOrMut<'_, Self::In> {
+    fn get_in(&mut self) -> ValueOrMut<'_, Self::In> {
         ValueOrMut::Value(stdin().lock())
     }
 
