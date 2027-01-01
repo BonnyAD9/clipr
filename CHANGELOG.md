@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## v0.1.4
+- Update dependencies.
+
 ## v0.1.3
 - Update help.
 
